@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>May</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <main>
+        <section class="pantalla inicio activa" id="inicio">
+            <button class="recuadro" id="abrir-aparte" type="button" aria-label="Abrir siguiente apartado">
+            </button>
+        </section>
+
+        <section class="pantalla aparte" id="aparte" aria-hidden="true">
+            <div class="foto-siguiente">
+                <article class="mensaje-carta">
+                    <p class="saludo">Holaladinchispinchis,</p>
+                    <p>Te amo mucho, María, y gracias por estos 6 meses estando conmigo. Han sido los mejores de todo el año. De verdad, te doy las gracias por estar conmigo y darme la oportunidad de estar con usted. Espero llegar muy lejos con usted.</p>
+                    <p>Los problemas que sucedan siempre se pueden solucionar para no estar mal. Gracias por tratar de arreglar las cosas en todo momento. Eres la mejor novia del mundo. No pienses que no lo eres por una discusión o por momentos en los que podamos hacernos sentir mal. Pero gracias, corazón, por estar ahí aunque no todo sea culpa tuya.</p>
+                    <p>Te amo con todo mi corazón y con toda mi alma. No quiero que una discusión o un malentendido arruine lo que tenemos, porque de verdad no soportaría perder esto.</p>
+                    <p>Eres la mejor del mundo y la más hermosa ante mis ojos. Usted es la mujer más linda que he visto, excepto mi mamá, pero usted es muy linda y una mujer que realmente vale la pena conocer en todo momento.</p>
+                    <p>Espero que no se te acaben las ganas de estar conmigo en ningún momento, porque de verdad me sentiría muy mal. Fuera de eso, gracias por estar conmigo durante estos 6 meses.</p>
+                    <p>Amo todo de ti: tu cara, tus ojos, tus cejas, tus pestañas, tu cuerpo, tu sonrisa, tus manchas —las que dices que tienes y que yo no veo—, tu pelo, etcétera.</p>
+                    <p>Quiero llegar al punto de que vivamos y convivamos físicamente. Eso me gustaría mucho. Tener muchos gatos y dos hijos, ser una familia de lo mejor. Aprovechemos estos tiempos que tenemos, porque todo en su momento será lo mejor para poder contar cómo hicimos para estar juntos con nuestros gatitos e hijos y la casita que quisimos tener.</p>
+                    <p>Así que, por favor, arreglemos cada cosa para poder estar bien en todo momento. Te amo. Yo no quiero ni pienso dejarte ir en ningún momento, aún así estemos atravesando momentos difíciles. No lo pensaré ni lo haré en ningún momento, porque te amo y prefiero darte todas las oportunidades del mundo antes que buscar a alguien más. Yo quiero todo contigo, mi niña de ojos hermosos.</p>
+                    <p class="firma-carta">Con todo mi amor</p>
+                    <div class="acciones-carta">
+                        <button class="boton-pequeno boton-regresar" type="button" data-regresar="inicio">Regresar</button>
+                        <button class="boton-pequeno boton-siguiente" id="boton-siguiente" type="button">Siguiente</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="pantalla aparte" id="tercera-hoja" aria-hidden="true">
+            <div class="foto-siguiente">
+                <article class="mensaje-carta">
+                    <p>Créeme, te amo sólo a ti y a nadie más. Tú eres esa mujer que imaginé toda mi vida y con la que soñé toda mi vida. Eres esa mujer de la que estoy enamorado perdidamente.</p>
+                    <p>Gracias por amarme de una manera tan única y bonita. Me da alegría saber que, cuando estoy en el trabajo o en casa, puedo hablar con la mujer que amo y eso me da mucha felicidad.</p>
+                    <p>Créeme que espero con ansias el día para poder verte y ver lo linda que eres. Amo todo de ti, <strong>TODO</strong>. Eres increíblemente hermosa.</p>
+                    <p>Puedo decirte que amo todo de ti: lo sensible que eres, la facilidad con la que te enojas, la paciencia que tienes en pocas cosas, como por ejemplo los juegos o las clases de matemáticas o cualquier cosa que no te salga bien a la primera.</p>
+                    <p>Yo amo eso de ti, incluso lo chillona o llorona que puedes ser. Quiero ser quien esté contigo cuando te den ataques de felicidad.</p>
+                    <p class="firma-carta">Te amo.</p>
+                    <div class="acciones-carta">
+                        <button class="boton-pequeno boton-regresar" type="button" data-regresar="aparte">Regresar</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const abrir = document.getElementById('abrir-aparte');
+        const inicio = document.getElementById('inicio');
+        const aparte = document.getElementById('aparte');
+        const siguiente = document.getElementById('boton-siguiente');
+        const terceraHoja = document.getElementById('tercera-hoja');
+
+        abrir.addEventListener('click', () => {
+            inicio.classList.remove('activa');
+            aparte.classList.add('activa');
+            aparte.setAttribute('aria-hidden', 'false');
+        });
+
+        siguiente.addEventListener('click', () => {
+            aparte.classList.remove('activa');
+            terceraHoja.classList.add('activa');
+            terceraHoja.setAttribute('aria-hidden', 'false');
+        });
+
+        document.querySelectorAll('[data-regresar]').forEach((boton) => {
+            boton.addEventListener('click', () => {
+                const destino = boton.dataset.regresar;
+
+                inicio.classList.remove('activa');
+                aparte.classList.remove('activa');
+                terceraHoja.classList.remove('activa');
+
+                const pantallaDestino = document.getElementById(destino);
+                pantallaDestino.classList.add('activa');
+            });
+        });
+    </script>
+</body>
+</html>
